@@ -1,208 +1,61 @@
-# 🍽️ Restaurant Voice Agents
+# restaurant-voice-agents
 
-An ElevenLabs-powered voice-first restaurant management team with unique personalities and specialized abilities. Deploy AI agents that excel at all aspects of restaurant operations through intelligent voice interactions.
+A Node command-line demo of eleven scripted restaurant staff personas, with optional ElevenLabs text-to-speech for their canned lines.
 
-## ✨ Features
+## Status
 
-- **11 Unique Voice Agents** with distinct personalities and specialties
-- **ElevenLabs Integration** for realistic voice synthesis
-- **CLI-Based Deployment** for easy setup and management
-- **Restaurant Scenario Templates** for different business types
-- **Real-time Voice Interactions** and task coordination
-- **Customizable Agent Configurations** for any restaurant environment
+experimental
 
-## 🤖 Meet Your Restaurant Team
+One commit, dated 2025-09-14. No work since. The code installs and the command-line entry runs (checked 2026-09-10, Node v26.5.0). The personas reply with fixed strings picked by keyword match. Speech is written to an mp3 file and never played. This was a demo, not a finished tool.
 
-### Kitchen Operations
-- **🍳 Chef Sophia Romano** - Head Chef with Italian passion and culinary excellence
-- **⚡ Diego "Lightning" Rodriguez** - Kitchen Expediter for perfect timing and coordination
-- **🧁 Chen Wei** - Pastry Chef specializing in desserts and dietary accommodations
+## Install and first run
 
-### Front of House
-- **🎯 Marcus Washington** - Front Manager with exceptional customer service
-- **👋 Amara Johnson** - Guest Relations Host creating memorable first impressions
-- **🍷 Isabella Dubois** - Master Sommelier with wine expertise
+Requires Node. There is no lockfile; `npm install` resolves from `package.json`.
 
-### Support & Operations
-- **💰 Raj Patel** - Financial Controller for cost optimization
-- **📱 Luna Martinez** - Marketing Coordinator for brand engagement
-- **🛡️ Victor Stone** - Security Manager ensuring safety protocols
-- **📚 Zara Thompson** - Training Specialist for staff development
-- **💻 Oliver Kim** - Tech Support for digital solutions
-
-## 🚀 Quick Start
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/your-username/restaurant-voice-agents.git
-cd restaurant-voice-agents
-
-# Install dependencies
+```
 npm install
-
-# Make CLI globally available
-npm link
+node src/cli.js --help
 ```
 
-### Configuration
-
-```bash
-# Configure ElevenLabs API
-restaurant-agents config
-```
-
-Enter your ElevenLabs API key and select voice preferences.
-
-### Launch Your Team
-
-```bash
-# Start the voice agent system
-restaurant-agents start
-
-# Deploy to a specific restaurant type
-restaurant-agents deploy --type "Fine Dining" --capacity 80
-
-# List all available agents
-restaurant-agents list
-```
-
-## 📋 Restaurant Scenarios
-
-Choose from pre-configured scenarios or create custom deployments:
-
-- **Fine Dining Restaurant** - Premium service with sommelier and pastry chef
-- **Fast Casual** - Efficient operations focused on speed and value
-- **Cafe & Bakery** - Cozy atmosphere with fresh baked goods
-- **Sports Bar & Grill** - Lively environment with entertainment focus
-- **Mobile Food Truck** - Compact team for mobile operations
-- **Catering Service** - Event-focused with logistics coordination
-
-## 🎛️ CLI Commands
-
-```bash
-# Start the system
-restaurant-agents start [options]
-  -s, --scenario <type>    Load specific scenario
-  -a, --agent <name>       Start specific agent
-
-# Deploy agents
-restaurant-agents deploy [options]
-  -t, --type <type>        Restaurant type
-  -c, --capacity <number>  Restaurant capacity
-
-# Configuration
-restaurant-agents config   # Set up ElevenLabs API
-
-# Information
-restaurant-agents list     # List all agents
-restaurant-agents --help   # Show help
-```
-
-## 🎭 Agent Personalities
-
-Each agent has a unique personality with:
-
-- **Distinct Voice Characteristics** - Accents, speaking styles, and mannerisms
-- **Specialized Knowledge** - Domain expertise in their restaurant function
-- **Response Patterns** - Contextual reactions to different situations
-- **Working Hours** - Realistic availability schedules
-- **Skill Sets** - Specific capabilities and problem-solving approaches
-
-## 🔧 Customization
-
-### Custom Scenarios
-
-Create custom restaurant scenarios by adding JSON files to the `scenarios/` directory:
-
-```json
-{
-  "id": "my-restaurant",
-  "name": "My Custom Restaurant",
-  "description": "Unique dining experience",
-  "capacity": 100,
-  "serviceStyle": "full-service",
-  "agentConfiguration": {
-    "required": ["sophia", "marcus", "amara"],
-    "optional": ["isabella", "chen"],
-    "priorities": ["quality", "service"]
-  }
-}
-```
-
-### Voice Customization
-
-Modify agent voice characteristics in `src/agents/definitions.js`:
-
-```javascript
-voiceConfig: {
-  voiceId: 'custom_voice_id',
-  model: 'eleven_turbo_v2',
-  stability: 0.8,
-  clarity: 0.9,
-  style: 0.7,
-  accent: 'Custom-Accent'
-}
-```
-
-## 🔐 Environment Variables
-
-Create a `.env` file in your project root:
-
-```env
-ELEVENLABS_API_KEY=your_api_key_here
-DEFAULT_VOICE_MODEL=eleven_turbo_v2
-```
-
-## 📁 Project Structure
+Output on 2026-09-10:
 
 ```
-restaurant-voice-agents/
-├── src/
-│   ├── agents/           # Agent definitions and management
-│   ├── cli/              # Command-line interface
-│   ├── config/           # Scenario and configuration management
-│   ├── voice/            # ElevenLabs integration
-│   └── utils/            # Utility functions
-├── scenarios/            # Restaurant scenario templates
-├── docs/                 # Documentation
-└── tests/               # Test files
+Usage: restaurant-agents [options] [command]
+
+ElevenLabs voice-first restaurant management team
+
+Commands:
+  start [options]   Start the restaurant voice agent system
+  list              List all available agents
+  deploy [options]  Deploy agents to a restaurant scenario
+  config            Configure ElevenLabs API and agent settings
 ```
 
-## 🎯 Use Cases
+`node src/cli.js start` loads the eleven personas and opens an interactive picker. Without an ElevenLabs key it prints a warning and continues in text-only mode.
 
-- **Training New Staff** - Agents demonstrate proper procedures
-- **Customer Service** - Handle inquiries and complaints professionally
-- **Operational Coordination** - Sync kitchen and front-of-house activities
-- **Quality Assurance** - Monitor and maintain service standards
-- **Crisis Management** - Respond to incidents with appropriate protocols
-- **Menu Development** - Collaborate on new dishes and pricing
+## What runs today
 
-## 🤝 Contributing
+- `start`: builds the eleven `Agent` objects from `src/agents/definitions.js`, tries to read `ELEVENLABS_API_KEY` from a `.env` in the working directory, then shows a checkbox menu (`src/cli.js`, `src/cli/display.js`).
+- `deploy`: prompts for a restaurant type and seat count, writes six default scenario JSON files to `./scenarios/`, and picks a persona set from them (`src/config/ScenarioManager.js`).
+- `config`: prompts for an ElevenLabs key and model name and writes them to `./.env` in plain text (`src/voice/VoiceService.js`).
+- `list`: prints a header and nothing else. It never calls `AgentManager.initialize()`, so the agent map is empty. Known bug.
+- Speech: `VoiceService.synthesizeSpeech` posts text to the ElevenLabs text-to-speech endpoint with one of ten hard-coded stock voice ids and saves the result to `./temp/voice_<timestamp>.mp3`. Nothing plays it.
+- Replies: `Agent.generateResponse` matches a few keywords (`?`, `please`, `problem`) and returns one of four template strings per persona. There is no language model and no conversation state.
+- Tests: none. `npm test` runs `node --test` against no test files.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+## Roadmap
 
-## 📄 License
+No one is working on this. If it is picked up, the first fixes in the code are: make `list` call `initialize()` before printing; play the generated audio instead of leaving it in `temp/`; replace the keyword templates in `Agent.js` with real dialogue handling.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Limits
 
-## 🆘 Support
+- Not a restaurant management system. It takes no orders, reservations, payments, or inventory.
+- The personas do not understand text. Their answers are fixed strings.
+- With a configured key, `start` and speech calls hit the ElevenLabs API and use paid credits. `config` stores that key unencrypted in `./.env`.
+- No tests, no CI, no releases.
 
-- 📧 Email: support@restaurant-voice-agents.com
-- 🐛 Issues: [GitHub Issues](https://github.com/your-username/restaurant-voice-agents/issues)
-- 📖 Docs: [Full Documentation](docs/)
+## License and contact
 
-## 🙏 Acknowledgments
+MIT. See LICENSE.
 
-- [ElevenLabs](https://elevenlabs.io/) for powerful voice synthesis
-- Restaurant industry professionals for insights and feedback
-- Open source community for tools and inspiration
-
----
-
-**Transform your restaurant operations with AI-powered voice agents!** 🚀
+Contact: michael@crowelogic.com
